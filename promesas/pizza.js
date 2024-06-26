@@ -12,12 +12,10 @@ const miPedidoDePizza = new Promise((resolve, reject) => {
   }, 3000);
 });
 
-const manejarPedido = (mensajeDeConfirmacion) => {
-  console.log(mensajeDeConfirmacion);
-};
-
-const rechazarpedido = (mensajeDeError) => {
-  console.log(mensajeDeError);
-};
-
-miPedidoDePizza.then(manejarPedido, rechazarpedido);
+miPedidoDePizza
+  .then((mensajeDeConfirmacion) => {
+    console.log(mensajeDeConfirmacion);
+  })
+  .then(null, (mensajeDeError) => {
+    console.log(mensajeDeError);
+  });
