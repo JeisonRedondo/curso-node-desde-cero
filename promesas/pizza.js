@@ -11,11 +11,12 @@ const miPedidoDePizza = new Promise((resolve, reject) => {
     }
   }, 3000);
 });
+// Modificación para agregar catch()
 
 miPedidoDePizza
   .then((mensajeDeConfirmacion) => {
     console.log(mensajeDeConfirmacion);
   })
-  .then(null, (mensajeDeError) => {
+  .catch((mensajeDeError) => {
     console.log(mensajeDeError);
   });
