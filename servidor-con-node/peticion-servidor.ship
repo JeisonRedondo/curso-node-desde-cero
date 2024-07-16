@@ -1,0 +1,6 @@
+~[BASE]~
+url http://localhost:3000/
+method DELETE
+
+~[HEADERS]~
+accept application/json
