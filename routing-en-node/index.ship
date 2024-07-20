@@ -1,6 +1,6 @@
 ~[BASE]~
 url http://localhost:3000/cursos/programacion
-method POST
+method DELETE
 
 ~[HEADERS]~
 accept application/json
