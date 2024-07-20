@@ -8,9 +8,12 @@ const servidor = http.createServer((req, res) => {
   switch (method) {
     case "GET":
       return manejarSolicitudGET(req, res);
-
     case "POST":
       return manejarSolicitudPOST(req, res);
+    case "PUT":
+      return manejarSolicitudPUT(req, res);
+    case "DELETE":
+      return manejarSolicitudDELETE(req, res);
     default:
       console.log(
         `El método usado no puede ser manejado por el servidor: ]${method}`,
@@ -50,6 +53,27 @@ function manejarSolicitudPOST(req, res) {
     res.statusCode = 200;
     return res.end(
       'El servidor del parcero recibio uan solicitud POST para "/cursos/programacion"',
+    );
+  }
+}
+
+function manejarSolicitudPUT(req, res) {
+  const path = req.url;
+
+  if (path === "/cursos/programacion") {
+    res.statusCode = 200;
+    return res.end(
+      'El servidor del parcero recibio una solicitud PUT para "/cursos/programacion"',
+    );
+  }
+}
+
+function manejarSolicitudDELETE(req, res) {
+  const path = req.url;
+  if (path === "/cursos/programacion") {
+    res.statusCode = 200;
+    return res.end(
+      'El servidor del parcero recibio una solicitud DELETE para "/cursos/programacion"',
     );
   }
 }
